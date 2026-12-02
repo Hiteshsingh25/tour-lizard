@@ -3,7 +3,16 @@
 // moment of each chapter-to-chapter blend (informational: those last a fraction of a viewport).
 // Run: npm run check:contrast   (also runs before every build)
 import fs from "node:fs";
-import { contrast, hexToOklch, hexToRgb, mixLch, oklchToRgb } from "../lib/story/color.ts";
+import ts from "typescript";
+
+// Transpile lib/story/color.ts in memory so Node 20 can execute it without native TS loading.
+const colorSrc = fs.readFileSync(new URL("../lib/story/color.ts", import.meta.url), "utf8");
+const { outputText: colorJs } = ts.transpileModule(colorSrc, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+});
+const { contrast, hexToOklch, hexToRgb, mixLch, oklchToRgb } = await import(
+  `data:text/javascript;base64,${Buffer.from(colorJs, "utf8").toString("base64")}`
+);
 
 const day = JSON.parse(fs.readFileSync(new URL("../content/day.json", import.meta.url), "utf8"));
 const MIN = 4.5;
