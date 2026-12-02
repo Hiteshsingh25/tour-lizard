@@ -112,6 +112,16 @@ export function FeaturedTours({ n }: { n: string }) {
                       </li>
                     ))}
                   </ul>
+                  <details className="mt-4 border-t border-[var(--line-light)] pt-3">
+                    <summary className="cursor-pointer text-[0.75rem] font-semibold tracking-[0.12em] text-terracotta uppercase">
+                      Preview route ({p.highlights.length} stops)
+                    </summary>
+                    <ol className="mt-2 list-decimal space-y-1 pl-4 text-[0.875rem] text-ink-muted">
+                      {p.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ol>
+                  </details>
                   <p className="pkg-price">{p.price ?? "Request a Custom Quote"}</p>
                   <div className="pkg-actions">
                     <Link href={p.href} className="btn btn-secondary pkg-btn">

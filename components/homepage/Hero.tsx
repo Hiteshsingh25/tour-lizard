@@ -1,5 +1,4 @@
 import { Link } from "next-view-transitions";
-import { EnquiryButton } from "@/components/enquiry/EnquiryButton";
 import { Photo } from "@/components/ui/Photo";
 import { ArchOutline, Creeper, Rosette } from "@/components/ui/Ornaments";
 import { Arrow } from "@/components/ui/bits";
@@ -43,13 +42,20 @@ export function Hero() {
           </h1>
           <p className="hero-text">{heroV5.text}</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <a href="#packages" className="btn btn-primary">
-              {heroV5.primary} <Arrow />
+            <a href="#destinations" className="btn btn-primary">
+              Explore Rajasthan <Arrow />
             </a>
-            <EnquiryButton variant="secondary" arrow={false}>
-              {heroV5.secondary}
-            </EnquiryButton>
+            <a href="#planner" className="btn btn-secondary">
+              Plan Your Journey
+            </a>
           </div>
+          {windowItinerary && (
+            <Link href={`/destinations/${windowItinerary.slug}/itinerary`} className="mt-6 inline-flex items-center gap-2 border-l-2 border-sand bg-forest/70 px-3.5 py-2 text-[0.8125rem] text-ivory backdrop-blur-sm lg:hidden">
+              <span className="t-label text-sand">Featured</span>
+              <span>{windowItinerary.title} · {windowItinerary.duration.label}</span>
+              <Arrow />
+            </Link>
+          )}
         </div>
 
         {windowItinerary && (

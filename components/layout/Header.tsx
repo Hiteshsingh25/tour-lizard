@@ -1,10 +1,12 @@
 "use client";
 
 import { Link } from "next-view-transitions";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EnquiryButton } from "@/components/enquiry/EnquiryButton";
 import { Wordmark } from "@/components/layout/Wordmark";
+import { places } from "@/content/explorer";
+import { royalCities } from "@/content/homepage";
 import { mainNav, type NavItem } from "@/content/site";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { Hud } from "@/components/story/Hud";
@@ -23,14 +25,33 @@ export function Header() {
 
 function PageHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const hero = overHero(pathname);
   const [solid, setSolid] = useState(!hero);
   const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
   const { isOpen: drawer } = useEnquiry();
   const last = useRef(0);
   const navRef = useRef<HTMLElement>(null);
+
+  const searchablePlaces = royalCities.cities.map((c) => places.find((p) => p.id === c.id)!).filter(Boolean);
+
+  const onSearchChange = (value: string) => {
+    setSearch(value);
+    const q = value.trim().toLowerCase();
+    window.dispatchEvent(new CustomEvent("rajasthan:destination-search", { detail: { query: value } }));
+    const match = searchablePlaces.find((p) => p.name.toLowerCase() === q);
+    if (match) {
+      window.dispatchEvent(new CustomEvent("rajasthan:select-destination", { detail: { id: match.id } }));
+      if (pathname !== "/") {
+        router.push(`/#destinations`);
+      } else {
+        document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   useEffect(() => {
     setMenu(false);
@@ -87,22 +108,42 @@ function PageHeader() {
             <Wordmark />
             <span className="sr-only">, home</span>
           </Link>
-          <nav ref={navRef} aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-7 2xl:gap-9">
+          <nav ref={navRef} aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-3.5 xl:gap-5 2xl:gap-7">
               {mainNav.map((n) => (
                 <NavEntry key={n.href + n.label} item={n} current={current(n.href)} open={dropdown === n.label} setOpen={(v) => setDropdown(v ? n.label : null)} />
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-3">
-            <div className={`hidden sm:block ${light ? "on-dark" : ""}`}>
-              <EnquiryButton variant={light ? "secondary" : "primary"} arrow={false} className="min-h-12! px-5!">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden xl:block">
+              <input
+                type="search"
+                list="header-places-list"
+                value={search}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search a place"
+                aria-label="Search destinations"
+                className={`h-10 w-36 rounded-[2px] border px-3 text-[0.8125rem] outline-none transition-colors ${
+                  light
+                    ? "border-ivory/45 bg-ink/20 text-ivory placeholder:text-ivory/75 focus:border-ivory"
+                    : "border-dune bg-ivory text-ink placeholder:text-ink-muted focus:border-terracotta"
+                }`}
+              />
+              <datalist id="header-places-list">
+                {searchablePlaces.map((p) => (
+                  <option key={p.id} value={p.name} />
+                ))}
+              </datalist>
+            </div>
+            <div className={light ? "on-dark" : ""}>
+              <EnquiryButton variant={light ? "secondary" : "primary"} arrow={false} className="min-h-10! px-3! text-[0.6875rem]! sm:min-h-12! sm:px-5! sm:text-[0.8125rem]!">
                 Plan Your Trip
               </EnquiryButton>
             </div>
             <button
               type="button"
-              className="grid size-12 place-items-center xl:hidden"
+              className="grid size-11 place-items-center lg:hidden"
               aria-label="Open menu"
               aria-haspopup="dialog"
               aria-expanded={menu}
@@ -127,7 +168,7 @@ function PageHeader() {
 function NavEntry({ item, current, open, setOpen }: { item: NavItem; current: boolean; open: boolean; setOpen: (v: boolean) => void }) {
   const id = `dd-${item.label.toLowerCase().replace(/\W+/g, "-")}`;
   const hoverable = () => window.matchMedia("(hover: hover)").matches;
-  const linkCls = `link py-2 text-[0.9375rem] font-medium ${current ? "link-underlined" : ""}`;
+  const linkCls = `link whitespace-nowrap py-2 text-[0.875rem] xl:text-[0.9375rem] font-medium ${current ? "link-underlined" : ""}`;
   if (!item.children) {
     return (
       <li>

@@ -191,6 +191,41 @@ export const places: Place[] = [
     image: "placeRanthambore",
     interests: ["heritage", "wildlife"],
   },
+  {
+    id: "chittorgarh",
+    epithet: "The Land of Rajput Valour",
+    state: "rajasthan",
+    name: "Chittorgarh",
+    devanagari: "चित्तौड़गढ़",
+    region: "Mewar, southern Rajasthan",
+    coords: [74.64, 24.88],
+    summary: "Sprawling UNESCO hill fort of towers, temples and Rajput heritage.",
+    description: "Crowning a long plateau above the Berach river, Chittorgarh Fort is India's largest fort complex and a UNESCO World Heritage Site, home to the Vijay Stambh, Kirti Stambh, Rana Kumbha's Palace and Padmini's Palace.",
+    attractions: [
+      { name: "Chittorgarh Fort", note: "UNESCO Hill Fort of Rajasthan across 700 acres", coords: [74.645, 24.888] },
+      { name: "Vijay Stambh & Kirti Stambh", note: "15th-century Victory Tower and Jain Tower of Fame", coords: [74.645, 24.889] },
+    ],
+    image: "trailAmber",
+    interests: ["heritage"],
+  },
+  {
+    id: "bundi",
+    epithet: "The Hidden Architectural Gem",
+    state: "rajasthan",
+    name: "Bundi",
+    devanagari: "बूंदी",
+    region: "Hadoti, southeastern Rajasthan",
+    coords: [75.64, 25.44],
+    summary: "Painted palace murals, carved stepwells and quiet blue lanes.",
+    description: "Tucked into a narrow valley of the Aravallis in the Hadoti region, Bundi is known for Taragarh Fort, the Chitrashala murals inside Garh Palace, and more than fifty ancient stone stepwells including Raniji ki Baori.",
+    attractions: [
+      { name: "Taragarh Fort & Bundi Palace", note: "14th-century hill fort and painted Chitrashala galleries", coords: [75.636, 25.448] },
+      { name: "Raniji ki Baori", note: "17th-century Queen's Stepwell with carved pillars", coords: [75.641, 25.442] },
+    ],
+    image: "expStepwell",
+    interests: ["heritage", "hills"],
+    labelBelow: true,
+  },
 ];
 
 export const placesIn = (state: string) => places.filter((p) => p.state === state);

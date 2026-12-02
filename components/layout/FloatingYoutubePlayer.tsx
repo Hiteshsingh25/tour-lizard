@@ -138,6 +138,10 @@ export function FloatingYoutubePlayer() {
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) setOpen(false);
+  }, []);
+
+  useEffect(() => {
     if (floatingYoutubeUrl.trim() && !videoId) {
       console.error("Configure a valid YouTube URL or 11-character video ID in content/homepage.ts.");
     }
@@ -215,7 +219,20 @@ export function FloatingYoutubePlayer() {
     if (next.x !== position.x || next.y !== position.y) setPosition(next);
   }, [position]);
 
-  if (!floatingYoutubeUrl.trim() || !videoId || !open) return null;
+  if (!floatingYoutubeUrl.trim() || !videoId) return null;
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="floating-video-reopen fixed bottom-[calc(max(16px,env(safe-area-inset-bottom))+60px)] left-4 z-30 flex min-h-10 items-center gap-2 rounded-[2px] border border-ivory/35 bg-forest/95 px-3.5 py-2 text-[0.75rem] font-semibold tracking-[0.1em] text-ivory uppercase shadow-soft backdrop-blur-md md:bottom-5 md:left-5 md:w-auto"
+        aria-label="Open road film player"
+      >
+        <span aria-hidden="true">▶</span> Road film
+      </button>
+    );
+  }
 
   const panelStyle: CSSProperties | undefined = position
     ? { left: position.x, top: position.y, right: "auto", bottom: "auto" }

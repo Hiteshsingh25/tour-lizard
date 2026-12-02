@@ -132,6 +132,26 @@ export function Footer() {
             <FooterColumn title="Travel guides">
               <ul className="space-y-1">
                 <li>
+                  <Link className={li} href="/#guide">
+                    Essential information
+                  </Link>
+                </li>
+                <li>
+                  <Link className={li} href="/#planner">
+                    Trip planner
+                  </Link>
+                </li>
+                <li>
+                  <Link className={li} href="/#food">
+                    Food &amp; cuisine
+                  </Link>
+                </li>
+                <li>
+                  <Link className={li} href="/#heritage">
+                    Heritage &amp; culture
+                  </Link>
+                </li>
+                <li>
                   <Link className={li} href="/story">
                     One Day in Rajasthan
                   </Link>

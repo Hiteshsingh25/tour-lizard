@@ -52,7 +52,7 @@ export function FloatingContact() {
         className={`fixed right-5 bottom-5 z-40 hidden items-center gap-3 transition-[opacity,transform] duration-500 md:flex ${visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
       >
         <button type="button" aria-haspopup="dialog" className="btn btn-primary min-h-12! px-5! shadow-[0_6px_24px_-8px_rgb(30_26_22/.5)]" onClick={() => open(page.tour ? { tour: page.tour } : undefined)}>
-          {page.tour ? "Enquire about this journey" : "Plan my trip"}
+          {page.tour ? "Enquire about this journey" : "Plan Your Trip"}
         </button>
         {hasWhatsApp() && (
           <a
@@ -74,7 +74,7 @@ export function FloatingContact() {
       >
         <div className="flex items-center gap-2 px-4 py-2">
           <button type="button" className="btn btn-primary min-h-12! flex-1" onClick={() => open(page.tour ? { tour: page.tour } : undefined)}>
-            {page.tour ? "Enquire about this journey" : "Plan My Trip"}
+            {page.tour ? "Enquire about this journey" : "Plan Your Trip"}
           </button>
           {hasWhatsApp() && (
             <a href={whatsappHref(page)} target="_blank" rel="noopener" aria-label="WhatsApp us" className="grid size-12 place-items-center rounded-[2px] border border-ink/70">

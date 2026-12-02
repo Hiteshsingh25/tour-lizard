@@ -27,6 +27,14 @@ import ranthamboreTiger from "../assets/Ranthambore_Bengal_tiger_Giles_Laurent.j
 // Wikimedia Commons (credited in content/credits.ts)
 import nakkiLake from "../assets/Nakki_Lake_Mount_Abu_commons.jpg";
 import junagarhInterior from "../assets/Junagarh_Fort_painted_interior_commons.jpg";
+import foodDalBaati from "../assets/food-dal-baati-churma.jpg";
+import foodLaalMaas from "../assets/food-laal-maas.jpg";
+import foodGatte from "../assets/food-gatte-ki-sabzi.jpg";
+import foodKerSangri from "../assets/food-ker-sangri.jpg";
+import foodGhewar from "../assets/food-ghewar.jpg";
+import foodPyaazKachori from "../assets/food-pyaaz-kachori.jpg";
+import foodMirchiVada from "../assets/food-mirchi-vada.jpg";
+import foodMawaKachori from "../assets/food-mawa-kachori.jpg";
 
 type ImageSource = string | StaticImageData;
 
@@ -86,6 +94,14 @@ export const imageSources: Partial<Record<AssetKey, ImageSource>> = {
   itinJaipurHero: amerFortMorning,
   itinUdaipurHero: udaipurPalaces,
   sightJalMahal: "/images/home-hero-jal-mahal-aerial.jpg",
+  foodDalBaati,
+  foodLaalMaas,
+  foodGatte,
+  foodKerSangri,
+  foodGhewar,
+  foodPyaazKachori,
+  foodMirchiVada,
+  foodMawaKachori,
 };
 
 export const imagePositions: Partial<Record<AssetKey, string>> = {

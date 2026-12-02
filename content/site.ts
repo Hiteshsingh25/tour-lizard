@@ -15,17 +15,13 @@ export const placeHref = (id: string) => {
   return (p && placeLinks(p).destination) ?? `/#dest-${id}`;
 };
 
-/** "Travel Guide" is the journal once it has articles; until then, the One Day in Rajasthan story. */
-const guideHref = journal.length ? "/journal" : "/story";
-
 /**
- * Main navigation (brief §6). Dropdowns list real pages only: draft journeys appear in development
- * and are left out of production builds, exactly as on the journeys pages.
+ * Main navigation: mirrors the reference homepage sections while linking cleanly to subpages.
  */
 export const mainNav: NavItem[] = [
   { href: "/", label: "Home" },
   {
-    href: "/destinations",
+    href: "/#destinations",
     label: "Destinations",
     children: [
       ...royalCities.cities.map((c) => ({ href: placeHref(c.id), label: places.find((x) => x.id === c.id)!.name, note: c.epithet })),
@@ -33,21 +29,32 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    href: "/journeys",
-    label: "Tour Packages",
-    children: [
-      ...itineraries.map((i) => ({ href: `/destinations/${i.slug}/itinerary`, label: i.title, note: i.duration.label })),
-      ...tours.filter((t) => canShow(!t.draft)).map((t) => ({ href: `/journeys/${t.slug}`, label: t.title, note: `${t.durationDays} days · ${t.route.join(", ")}` })),
-      { href: "/journeys", label: "All journeys" },
-    ],
-  },
-  {
-    href: "/experiences",
+    href: "/#experiences",
     label: "Experiences",
     children: [...experiences.map((e) => ({ href: `/experiences/${e.slug}`, label: e.title, note: e.where })), { href: "/experiences", label: "All experiences" }],
   },
-  { href: "/our-story", label: "About Us" },
-  { href: guideHref, label: "Travel Guide" },
+  { href: "/#heritage", label: "Heritage & Culture" },
+  { href: "/#food", label: "Food & Cuisine" },
+  {
+    href: "/#guide",
+    label: "Travel Guide",
+    children: [
+      { href: "/#guide", label: "Essential information", note: "Best time, transport, safety & tips" },
+      { href: "/story", label: "One Day in Rajasthan", note: "Interactive scroll story" },
+      { href: "/our-story", label: "About Us", note: "How we plan Rajasthan journeys" },
+      ...(journal.length ? [{ href: "/journal", label: "Journal", note: "Field notes and articles" }] : []),
+    ],
+  },
+  {
+    href: "/#packages",
+    label: "Suggested Itineraries",
+    children: [
+      ...itineraries.map((i) => ({ href: `/destinations/${i.slug}/itinerary`, label: i.title, note: i.duration.label })),
+      ...tours.filter((t) => canShow(!t.draft)).map((t) => ({ href: `/journeys/${t.slug}`, label: t.title, note: `${t.durationDays} days · ${t.route.join(", ")}` })),
+      { href: "/#planner", label: "Interactive Trip Planner", note: "Build a custom day-by-day route" },
+      { href: "/journeys", label: "All journeys" },
+    ],
+  },
   { href: "/contact", label: "Contact" },
 ];
 

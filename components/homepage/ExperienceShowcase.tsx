@@ -1,5 +1,7 @@
+"use client";
+
 import { Link } from "next-view-transitions";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { EnquiryButton } from "@/components/enquiry/EnquiryButton";
 import { Photo } from "@/components/ui/Photo";
 import { Creeper, Motif } from "@/components/ui/Ornaments";
@@ -8,37 +10,60 @@ import { Arrow } from "@/components/ui/bits";
 import { showcase, type ShowcaseItem } from "@/content/homepage";
 
 /**
- * 05 · Unique Rajasthan experiences: an editorial mosaic on deep green. Items with a real photograph
- * are photo cards; items without one are drawn as fresco-style ornament panels (motif + Devanagari),
- * so no stand-in photography is ever shown. Hover/focus zooms the photo, lifts the caption and
- * reveals the description (always visible on touch). Each item links to its page, or opens the
- * existing enquiry drawer when there is no page for it yet.
+ * Experiences showcase: 12 selectable experience tiles on deep green, plus a live detail readout
+ * directly beneath the grid (preserving existing Photo/ornament visuals and direct links/enquiry).
  */
 export function ExperienceShowcase({ n }: { n: string }) {
+  const [selectedId, setSelectedId] = useState<string>(showcase.items[0].id);
+  const selected = showcase.items.find((it) => it.id === selectedId) ?? showcase.items[0];
+
   return (
     <section id="experiences" aria-labelledby="exp-title" className="sec showcase-v5 on-dark relative isolate overflow-hidden bg-forest text-ivory">
       <div className="showcase-jaali" aria-hidden="true" />
       <div className="wrap relative">
         <SectionHeading n={n} label={showcase.label} id="exp-title" title={showcase.title} note={showcase.note} dark titleClass="max-w-[16ch]" />
         <Creeper className="mt-10 h-6 w-full max-w-xl text-sand/60" width={560} />
-        <ul className="showcase-grid" aria-label="Rajasthan experiences">
-          {showcase.items.map((it, i) => (
-            <li key={it.id} className={`showcase-cell showcase-${it.id}`} data-fx="card">
-              <ShowcaseCard item={it} />
-            </li>
-          ))}
+
+        <ul className="showcase-grid showcase-grid-12" aria-label="Rajasthan experiences">
+          {showcase.items.map((it) => {
+            const active = selected.id === it.id;
+            return (
+              <li key={it.id} className={`showcase-cell showcase-${it.id}`} data-fx="card">
+                <ShowcaseCard item={it} active={active} onSelect={() => setSelectedId(it.id)} />
+              </li>
+            );
+          })}
         </ul>
+
+        <div className="ref-exp-detail" aria-live="polite" data-fx="card">
+          <div>
+            <p className="t-label text-sand">Selected experience</p>
+            <h3 className="mt-1.5 font-display text-[1.625rem] leading-tight text-ivory">{selected.title}</h3>
+            <p className="mt-2 max-w-[65ch] text-ivory/85">{selected.text}</p>
+          </div>
+          <div className="shrink-0">
+            {selected.href ? (
+              <Link href={selected.href} className="btn btn-secondary">
+                {selected.cta} <Arrow />
+              </Link>
+            ) : (
+              <EnquiryButton variant="secondary" prefill={selected.enquire?.destinations ? { destinations: selected.enquire.destinations } : undefined}>
+                {selected.cta}
+              </EnquiryButton>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function ShowcaseCard({ item }: { item: ShowcaseItem }) {
-  const inner = (cta: ReactNode) => (
+function ShowcaseCard({ item, active, onSelect }: { item: ShowcaseItem; active: boolean; onSelect: () => void }) {
+  const inner: ReactNode = (
     <>
       {item.image ? (
         <span className="showcase-photo">
-          <Photo k={item.image} fill sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" imgClassName="showcase-img" />
+          <Photo k={item.image} fill sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" imgClassName="showcase-img" />
           <span className="showcase-shade" aria-hidden="true" />
         </span>
       ) : (
@@ -52,29 +77,21 @@ function ShowcaseCard({ item }: { item: ShowcaseItem }) {
         <span className="showcase-text">
           <span>{item.text}</span>
         </span>
-        {cta}
+        <span className="showcase-cta">
+          {active ? "Selected" : "Preview details"} <Arrow />
+        </span>
       </span>
     </>
   );
 
-  if (item.href) {
-    return (
-      <Link href={item.href} className={`showcase-card group ${item.image ? "" : "is-panel"}`}>
-        {inner(
-          <span className="showcase-cta">
-            {item.cta} <Arrow />
-          </span>,
-        )}
-      </Link>
-    );
-  }
   return (
-    <div className={`showcase-card group ${item.image ? "" : "is-panel"}`}>
-      {inner(
-        <EnquiryButton variant="text" prefill={item.enquire?.destinations ? { destinations: item.enquire.destinations } : undefined} className="showcase-cta showcase-cta-btn">
-          {item.cta}
-        </EnquiryButton>,
-      )}
-    </div>
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={`showcase-card group w-full text-left ${item.image ? "" : "is-panel"} ${active ? "ring-2 ring-sand" : ""}`}
+    >
+      {inner}
+    </button>
   );
 }

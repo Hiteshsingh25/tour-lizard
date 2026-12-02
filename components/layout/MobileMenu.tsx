@@ -32,7 +32,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       aria-modal="true"
       aria-label="Menu"
       inert={!open}
-      className={`grain fixed inset-0 z-[70] flex flex-col overflow-y-auto text-ink transition-[opacity,visibility] duration-500 xl:hidden ${shown ? "visible opacity-100" : "invisible opacity-0"}`}
+      className={`grain fixed inset-0 z-[70] flex flex-col overflow-y-auto text-ink transition-[opacity,visibility] duration-500 lg:hidden ${shown ? "visible opacity-100" : "invisible opacity-0"}`}
       data-lenis-prevent
     >
       <div className="wrap flex h-[var(--header-h)] shrink-0 items-center justify-between">
@@ -88,7 +88,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             openEnquiry();
           }}
         >
-          Plan My Trip
+          Plan Your Trip
         </button>
         {hasWhatsApp() && (
           <a className="btn btn-secondary w-full" href={whatsappHref(page)} target="_blank" rel="noopener">

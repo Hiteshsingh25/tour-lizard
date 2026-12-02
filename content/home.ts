@@ -65,15 +65,18 @@ export const reasons: { title: string; proof: string | null; hint: string }[] = 
 /** Guest reviews: real ones only, with permission. Leave empty until there are some. */
 export const reviews: { quote: string; name: string; origin: string; trip: string; date: string; sourceUrl?: string }[] = [];
 
-/** Seven FAQs. `a: null` renders an "Owner to supply" block. */
+/** Ten FAQs for first-time Rajasthan visitors. */
 export const faqs: { q: string; a: string | null }[] = [
-  { q: "When is the best time to visit Rajasthan?", a: "October to March is the most comfortable season, with warm days and cool nights; desert nights in December and January can be cold. April to June is very hot. The monsoon (July to September) is quieter and greener, especially around Udaipur." },
-  { q: "Can you change an itinerary or build one from scratch?", a: null },
-  { q: "What kind of hotels do you use?", a: null },
-  { q: "Is it comfortable for families, solo travellers and women travelling alone?", a: null },
-  { q: "How do payments and deposits work?", a: null },
-  { q: "What happens if I need to cancel?", a: null },
-  { q: "Do you arrange flights, trains and visas?", a: null },
+  { q: "What is the best month to visit Rajasthan?", a: "October to March is the most comfortable season, with warm days and cool nights; desert nights in December and January can be cold. April to June is very hot, while the monsoon (July to September) brings greener hills around Udaipur and fewer crowds." },
+  { q: "How many days are enough for a Rajasthan trip?", a: "Seven days comfortably covers three major cities (such as Jaipur, Jodhpur and Udaipur). Ten to fourteen days allows a wider circuit including Jaisalmer's dunes, Bikaner, Pushkar, Ranthambore or Bundi." },
+  { q: "Is Rajasthan safe for international and solo travellers?", a: "Millions visit Rajasthan safely each year. Use common sense, book licensed guides and reputable private transport, plan late-night arrivals in advance, and note India's national emergency number is 112." },
+  { q: "What does a custom Rajasthan trip cost?", a: "Costs vary widely depending on travel season, duration and accommodation tier (from boutique havelis to luxury palace hotels). Use the interactive Trip Planner or send an enquiry to receive a tailored estimate." },
+  { q: "What are the must-visit places in Rajasthan?", a: "Jaipur, Udaipur, Jodhpur and Jaisalmer form the classic four-city circuit. Pushkar, Bikaner, Ranthambore, Mount Abu, Chittorgarh and Bundi are popular additions depending on your interests." },
+  { q: "Can I camp in the Thar desert?", a: "Yes. Desert camps near Jaisalmer and Bikaner offer overnight stays with sunset dune walks, dinner and stargazing. Choose licensed operators for camel or jeep safaris." },
+  { q: "What should I wear when travelling in Rajasthan?", a: "Pack light, breathable cottons for daytime heat, warm layers for winter mornings and desert nights, comfortable walking shoes for forts and cobblestones, and modest clothing covering shoulders and knees at temples." },
+  { q: "Is vegetarian food easy to find?", a: "Yes. Rajasthani cuisine has a strong vegetarian tradition, with staples such as Dal Baati Churma, Gatte ki Sabzi and Ker Sangri widely available alongside non-vegetarian regional dishes." },
+  { q: "How can I book a desert safari or tiger safari?", a: "Desert safaris can be arranged through your itinerary or vetted local operators; Ranthambore tiger safaris should be booked early through official park channels with valid ID." },
+  { q: "Which cities are best for first-time visitors?", a: "Jaipur, Udaipur and Jodhpur offer the most balanced introduction to Rajasthan's forts, palaces, lakes and bazaars, with Jaisalmer or Pushkar as an easy fourth stop." },
 ];
 
 export const finalCta = {

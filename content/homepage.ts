@@ -183,23 +183,29 @@ export const discovery = {
   ] satisfies DiscoveryCard[] as DiscoveryCard[],
 };
 
+export type DestinationCategory = "UNESCO city" | "Fort" | "Desert" | "Lake" | "Park" | "Sacred" | "Hill" | "Gem";
+
 /**
- * 03 · The royal cities, in grid order. Place data (photo, summary, coordinates) comes from
- * content/explorer.ts; this adds the card's identity line and one travel experience per city.
+ * 02 · The royal cities (10 places). Place data (photo, summary, coordinates, attractions) comes
+ * from content/explorer.ts; this adds category, identity line, best time, suggested duration, and
+ * one travel experience per city.
  */
 export const royalCities = {
   label: "Explore Rajasthan",
-  title: "Explore the Royal Cities of Rajasthan",
-  note: "Eight places, each with its own colour, history and pace. Start with one, or let us link them into a single route.",
+  title: "Ten places, ten different Rajasthans",
+  note: "Slide through the cities, forts and wild places. Filter by interest or select a card for the essentials.",
+  categories: ["All", "UNESCO city", "Fort", "Desert", "Lake", "Park", "Sacred", "Hill", "Gem"] as const,
   cities: [
-    { id: "jaipur", epithet: "The Pink City", experience: "Amber Fort at opening time, then the bazaars of the walled city" },
-    { id: "udaipur", epithet: "The City of Lakes", experience: "A boat on Lake Pichola at first light" },
-    { id: "jaisalmer", epithet: "The Golden City", experience: "Sunset from a dune ridge and a night in the Thar" },
-    { id: "jodhpur", epithet: "The Blue City", experience: "An early walk through the blue lanes below Mehrangarh" },
-    { id: "pushkar", epithet: "The Sacred City", experience: "Evening aarti on the ghats of the holy lake" },
-    { id: "ranthambore", epithet: "Wildlife & Tiger Safari", experience: "Safaris into Bengal tiger habitat around a historic fort" },
-    { id: "bikaner", epithet: "Desert Heritage", experience: "Junagarh's painted rooms and the camel country around it" },
-    { id: "mount-abu", epithet: "Rajasthan's Hill Station", experience: "The marble Dilwara temples and evenings by Nakki Lake" },
+    { id: "jaipur", epithet: "The Pink City", category: "UNESCO city" as DestinationCategory, bestTime: "October–March", duration: "2–3 days", experience: "Amber Fort at opening time, bazaars and block-printing workshops" },
+    { id: "udaipur", epithet: "The City of Lakes", category: "Lake" as DestinationCategory, bestTime: "October–March", duration: "2–3 days", experience: "A boat on Lake Pichola at first light and old-town walks" },
+    { id: "jaisalmer", epithet: "The Golden City", category: "Desert" as DestinationCategory, bestTime: "October–March", duration: "2–3 days", experience: "Sunset from a dune ridge, camel rides and a night in the Thar" },
+    { id: "jodhpur", epithet: "The Blue City", category: "Fort" as DestinationCategory, bestTime: "October–March", duration: "2 days", experience: "Mehrangarh Fort tour, old-city blue lanes and market tasting" },
+    { id: "pushkar", epithet: "The Sacred Town", category: "Sacred" as DestinationCategory, bestTime: "October–March", duration: "1–2 days", experience: "Ghat walks, temple visits and evening aarti viewpoints" },
+    { id: "bikaner", epithet: "Desert Heritage", category: "Fort" as DestinationCategory, bestTime: "October–March", duration: "1–2 days", experience: "Junagarh's painted rooms and old-city merchant havelis" },
+    { id: "mount-abu", epithet: "Rajasthan's Hill Station", category: "Hill" as DestinationCategory, bestTime: "Year-round hill climate; monsoon is lush", duration: "1–2 days", experience: "The marble Dilwara temples, lakeside walks and viewpoints" },
+    { id: "ranthambore", epithet: "Wildlife & Tiger Safari", category: "Park" as DestinationCategory, bestTime: "Check park season and safari rules", duration: "2 days", experience: "Guided wildlife safaris and historic fort visit" },
+    { id: "chittorgarh", epithet: "The Land of Rajput Valour", category: "Fort" as DestinationCategory, bestTime: "October–March", duration: "1 day", experience: "Full-day fort exploration of towers, palaces and temples" },
+    { id: "bundi", epithet: "The Hidden Architectural Gem", category: "Gem" as DestinationCategory, bestTime: "October–March", duration: "1–2 days", experience: "Palace murals, stepwell visits and quiet lanes" },
   ],
 };
 
@@ -244,6 +250,10 @@ export const showcase = {
     { id: "wildlife", title: "Wildlife & Tiger Safaris", text: "Forest, lakes and a ruined fort at Ranthambore, one of the best places in India to see a Bengal tiger.", image: "placeRanthambore", enquire: { destinations: ["ranthambore"] }, cta: "Plan a safari" },
     { id: "festivals", title: "Fairs & Festivals", text: "The Pushkar Camel Fair under the Kartik full moon, and lamps on the ghats every evening.", image: "idxPushkar", href: "/destinations/pushkar", cta: "Pushkar and its fair" },
     { id: "rail", title: "Palace on Wheels & Heritage Journeys", text: "Rajasthan's heritage trains, including the state's Palace on Wheels, link its royal cities. Ask whether one suits your dates.", deva: "रेल", motif: "rail", enquire: {}, cta: "Ask about rail journeys" },
+    { id: "trekking", title: "Adventure & Trekking", text: "Walks around Mount Abu and the Aravalli hills through forested trails and quiet viewpoints.", image: "placeMountAbu", enquire: { destinations: ["mount-abu"] }, cta: "Explore Aravalli walks" },
+    { id: "photography", title: "Photography Tours", text: "Dawn light at stepwells, hilltop forts and the blue-city rooftops of Jodhpur.", image: "expStepwell", href: "/experiences/the-stepwell-at-abhaneri", cta: "Abhaneri at dawn" },
+    { id: "village", title: "Village & Craft Immersion", text: "Meet local artisans and families around Bagru, Jawai and Pushkar away from main highways.", image: "introDetail", href: "/experiences/block-printing-in-bagru", cta: "See local crafts" },
+    { id: "spiritual", title: "Spiritual & Balloon Experiences", text: "Pushkar's lake ghats, marble Jain temples and seasonal morning hot-air balloon flights over Jaipur.", image: "expAarti", href: "/experiences/evening-aarti-in-pushkar", cta: "Pushkar evening aarti" },
   ] satisfies ShowcaseItem[] as ShowcaseItem[],
 };
 
@@ -290,4 +300,124 @@ export const closingV5 = {
   title: "Your Rajasthan Story Starts Here.",
   text: "Tell us what you want to experience. Our team will help you plan a memorable Rajasthan journey.",
   cta: "Plan Your Rajasthan Trip",
+};
+
+export type HeritageSite = { id: string; name: string; city: string; placeId: string; summary: string; note: string; image?: AssetKey };
+
+/** Heritage & Culture interactive showcase (9 landmark forts and palaces). */
+export const heritageShowcase = {
+  label: "Heritage & culture",
+  title: "A royal heritage",
+  note: "Forts and palaces that shaped the story of the region. Select a landmark to inspect it.",
+  sites: [
+    { id: "amber", name: "Amber Fort", city: "Jaipur", placeId: "jaipur", summary: "Hill fort-palace above Maota Lake, part of the UNESCO 'Hill Forts of Rajasthan'.", note: "Check official sources for hours and composite ticket details.", image: "trailAmber" },
+    { id: "city-palace", name: "City Palace, Jaipur", city: "Jaipur", placeId: "jaipur", summary: "Royal complex in the old city that blends Rajput and Mughal styles; parts still house the royal family.", note: "Check official sources for hours and ticket details.", image: "trailJaipur" },
+    { id: "mehrangarh", name: "Mehrangarh Fort", city: "Jodhpur", placeId: "jodhpur", summary: "Fort rising sheer above the blue old city, with museum galleries and sweeping ramparts.", note: "Check official sources for audio guide and elevator hours.", image: "trailJodhpur" },
+    { id: "umaid-bhawan", name: "Umaid Bhawan Palace", city: "Jodhpur", placeId: "jodhpur", summary: "20th-century sandstone palace on Chittar Hill, now part royal residence, part museum and part hotel.", note: "Museum wing open daily; check official hours before visiting.", image: "sightUmaidBhawan" },
+    { id: "lake-palace", name: "Lake Palace", city: "Udaipur", placeId: "udaipur", summary: "18th-century white marble island palace on Lake Pichola, now operated as a heritage hotel.", note: "Non-resident visitors can admire it from Lake Pichola boats or City Palace.", image: "sightLakePalace" },
+    { id: "chittorgarh-fort", name: "Chittorgarh Fort", city: "Chittorgarh", placeId: "chittorgarh", summary: "Sprawling 700-acre UNESCO hill fort crowned with victory towers, temples and palaces.", note: "Allow half to a full day; best explored with a licensed guide.", image: "trailAmber" },
+    { id: "kumbhalgarh", name: "Kumbhalgarh Fort", city: "Kumbhalgarh", placeId: "udaipur", summary: "UNESCO hill fort in the Aravallis famous for its 36-kilometre perimeter wall.", note: "Often visited as a day trip or en route between Udaipur and Jodhpur.", image: "destJaipur" },
+    { id: "junagarh", name: "Junagarh Fort", city: "Bikaner", placeId: "bikaner", summary: "16th-century fort built on level ground rather than a hill, known for richly painted palace interiors.", note: "Check official sources for guided entry timings.", image: "placeBikaner" },
+    { id: "jaisalmer-fort", name: "Jaisalmer Fort", city: "Jaisalmer", placeId: "jaisalmer", summary: "Golden sandstone 'living fort' of 1156 where families, temples and shops still thrive inside the walls.", note: "Walk the lanes early in the morning while the stone is cool.", image: "placeJaisalmer" },
+  ] satisfies HeritageSite[] as HeritageSite[],
+};
+
+/** Food & Cuisine grid (8 signature dishes). */
+export const foodCuisine = {
+  label: "Food & cuisine",
+  title: "At the Rajasthani table",
+  note: "Eight dishes worth planning a day around. Vegetarian options are widely available.",
+  dishes: [
+    { name: "Dal Baati Churma", image: "foodDalBaati" as AssetKey, what: "Baked wheat balls served with spiced lentils and sweet crushed wheat.", origin: "Marwar and Mewar kitchens", tryIt: "The signature thali. Look for it in Jaipur, Jodhpur and Udaipur." },
+    { name: "Laal Maas", image: "foodLaalMaas" as AssetKey, what: "Slow-cooked red-chilli mutton curry finished with ghee and aromatics.", origin: "Rajput hunting-lodge tradition", tryIt: "Fiery by design; ask for a milder version. Try in Jodhpur or Udaipur." },
+    { name: "Gatte ki Sabzi", image: "foodGatte" as AssetKey, what: "Steamed gram-flour dumplings simmered in a tangy yogurt gravy.", origin: "Marwar, desert pantry cooking", tryIt: "A staple of vegetarian Rajasthani thalis across the state." },
+    { name: "Ker Sangri", image: "foodKerSangri" as AssetKey, what: "Wild desert berries and beans dried and sautéed with spices.", origin: "Thar desert", tryIt: "Born of scarce fresh produce. Best experienced in Jaisalmer and Bikaner." },
+    { name: "Ghewar", image: "foodGhewar" as AssetKey, what: "Honeycomb-textured fried disc soaked in sugar syrup and topped with malai.", origin: "Associated with Jaipur", tryIt: "Strongly linked with the Teej monsoon season in Jaipur sweet shops." },
+    { name: "Pyaaz Kachori", image: "foodPyaazKachori" as AssetKey, what: "Flaky crisp pastry stuffed with spiced caramelised onion.", origin: "Jodhpur", tryIt: "A classic street breakfast around Jodhpur's old city." },
+    { name: "Mirchi Vada", image: "foodMirchiVada" as AssetKey, what: "Large green chilli stuffed and fried in spiced gram-flour batter.", origin: "Jodhpur street food", tryIt: "Eat it hot at local morning snack stalls." },
+    { name: "Mawa Kachori", image: "foodMawaKachori" as AssetKey, what: "Sweet deep-fried pastry filled with reduced milk solids and nuts.", origin: "Jodhpur", tryIt: "Dipped in warm syrup; find it in Jodhpur sweet shops." },
+  ],
+};
+
+export type FestivalSeason = "All" | "Winter" | "Spring" | "Monsoon" | "Autumn";
+
+/** Festivals & Culture seasonal calendar. */
+export const festivalsCalendar = {
+  label: "Festivals & culture",
+  title: "Festivals & culture",
+  note: "Dates follow the lunar calendar or are set by organisers each year, so they are not listed here. Confirm official dates before booking.",
+  seasons: ["All", "Winter", "Spring", "Monsoon", "Autumn"] as FestivalSeason[],
+  items: [
+    { name: "Pushkar Camel Fair", place: "Pushkar", season: "Autumn" as const, summary: "A vibrant rural fair of livestock trading, folk music and evening lamps around the sacred lake." },
+    { name: "Jaipur Literature Festival", place: "Jaipur", season: "Winter" as const, summary: "An international literary gathering hosting authors, thinkers and evening music sessions." },
+    { name: "Desert Festival", place: "Jaisalmer", season: "Winter" as const, summary: "Three days of desert music, folk arts, turban-tying and traditional desert sports." },
+    { name: "Teej", place: "Jaipur", season: "Monsoon" as const, summary: "Celebrated during the monsoon with swings, songs, traditional sweets and walled-city processions." },
+    { name: "Gangaur", place: "Jaipur", season: "Spring" as const, summary: "Honours goddess Gauri with colourful processions through the old bazaars." },
+    { name: "Mewar Festival", place: "Udaipur", season: "Spring" as const, summary: "Welcomes spring along Lake Pichola with boat processions and cultural performances." },
+    { name: "Marwar Festival", place: "Jodhpur", season: "Autumn" as const, summary: "Celebrates the folk music, dance and heroic ballads of the Marwar region." },
+  ],
+};
+
+/** Essential Information first-timer travel guide (9 topics). */
+export const essentialGuide = {
+  label: "Travel guide",
+  title: "Essential information",
+  note: "For first-time visitors. Always confirm current monument rules, park permits and fares with official sources.",
+  items: [
+    { title: "Best time to visit", points: ["Winter (October–March) is cooler and the usual peak travel season.", "Summer (April–June) is very hot, especially in the Thar desert.", "Monsoon (July–September) brings greener Aravalli hills and fewer visitors."] },
+    { title: "How to reach", points: ["Jaipur has an international airport; Udaipur, Jodhpur, Jaisalmer and Bikaner have domestic airports.", "Rail links connect Jaipur, Jodhpur, Udaipur, Bikaner and Ajmer/Pushkar.", "Highways link most cities, with Delhi as the most common starting gateway."] },
+    { title: "Getting around", points: ["Private cars with drivers suit multi-city circuits and flexible stops.", "Trains and express buses provide reliable budget-friendly intercity travel.", "App cabs and auto-rickshaws serve local sightseeing inside cities."] },
+    { title: "Weather and what to pack", points: ["Winter: warm layers for crisp mornings and cold desert nights.", "Summer: light breathable cottons, sun hat, sunscreen and drinking water.", "Bring comfortable walking shoes for steep fort ramps and cobbled lanes."] },
+    { title: "Safety and tips", points: ["Agree fares before rides and hire licensed local guides.", "Be cautious of unsolicited tour redirects and pressure shopping.", "India emergency number: 112. Plan late arrivals with trusted pre-booked transport."] },
+    { title: "Money and payments", points: ["The local currency is the Indian Rupee (INR).", "UPI digital payments are widespread, though international visitors should check card/app compatibility.", "Carry small cash notes for markets, tips and temple shoe stalls."] },
+    { title: "Accommodation", points: ["Options span royal palace hotels, heritage havelis, boutique stays, guesthouses and desert camps.", "Book early for November–February peak dates and festival weeks."] },
+    { title: "Customs and etiquette", points: ["Dress modestly at temples and mosques, covering shoulders and knees.", "Remove shoes where requested and ask before photographing people.", "Some heritage sites charge separate fees for still or video cameras."] },
+    { title: "Connectivity", points: ["Tourist SIMs and eSIMs are available at major airports and authorised stores with passport/ID verification.", "Wi-Fi is standard across most hotels and heritage properties."] },
+  ],
+};
+
+/** Heritage listings & hidden gems (3 UNESCO + 8 hidden gems). */
+export const heritageGems = {
+  label: "UNESCO & offbeat",
+  title: "Heritage listings & hidden gems",
+  note: "From World Heritage monuments to quiet stepwells, leopard hills and painted towns.",
+  items: [
+    { name: "Jaipur Walled City", kind: "UNESCO", summary: "The 1727 planned grid city, famed for its terracotta-pink facades and living bazaars.", href: "/destinations/jaipur" },
+    { name: "Jantar Mantar, Jaipur", kind: "UNESCO", summary: "Sawai Jai Singh II's 18th-century astronomical observatory of monumental stone instruments.", href: "/destinations/jaipur/itinerary" },
+    { name: "Hill Forts of Rajasthan", kind: "UNESCO", summary: "Six serial forts including Amber, Chittorgarh, Kumbhalgarh, Jaisalmer, Ranthambore and Gagron.", href: "/destinations" },
+    { name: "Bundi", kind: "Hidden gem", summary: "Garh Palace's painted Chitrashala murals and over fifty ancient carved stepwells.", placeId: "bundi" },
+    { name: "Jawai", kind: "Hidden gem", summary: "Granite hills and dam lakes in Pali known for peaceful leopard sightings.", placeId: "udaipur" },
+    { name: "Barmer", kind: "Hidden gem", summary: "Western desert craft region known for ajrakh block-printing and wood carving.", placeId: "jaisalmer" },
+    { name: "Kumbhalgarh", kind: "Hidden gem", summary: "Mewar mountain fortress encircled by an extraordinary 36-kilometre wall.", placeId: "udaipur" },
+    { name: "Ranakpur", kind: "Hidden gem", summary: "15th-century Chaumukha Jain temple complex carved with over 1,400 distinct marble pillars.", placeId: "udaipur" },
+    { name: "Osian", kind: "Hidden gem", summary: "Ancient desert oasis temples and quiet dunes north of Jodhpur.", placeId: "jodhpur" },
+    { name: "Menal", kind: "Hidden gem", summary: "11th-century stone temple complex perched beside a monsoon gorge and waterfall near Bundi.", placeId: "bundi" },
+    { name: "Chand Baori, Abhaneri", kind: "Hidden gem", summary: "Deep 9th-century geometric stepwell of 3,500 symmetrical steps on the Jaipur–Agra road.", href: "/experiences/the-stepwell-at-abhaneri" },
+  ],
+};
+
+/** Interactive Trip Planner draft route generator config. */
+export const plannerData = {
+  label: "Trip planner",
+  title: "Trip planner",
+  note: "Tell us the shape of your trip and get an instant draft route, then send it to our team to refine.",
+  durations: [3, 5, 7, 10, 14] as const,
+  budgets: ["Comfortable", "Budget", "Luxury"] as const,
+  stays: ["Heritage hotel", "Boutique hotel", "Palace hotel", "Budget guesthouse", "Desert camp"] as const,
+  interests: ["Palaces", "Desert", "Wildlife", "Food", "Photography", "Culture"] as const,
+  routes: {
+    3: ["jaipur"],
+    5: ["jaipur", "pushkar", "jodhpur"],
+    7: ["jaipur", "jodhpur", "jaisalmer"],
+    10: ["jaipur", "udaipur", "jodhpur", "jaisalmer"],
+    14: ["jaipur", "ranthambore", "bundi", "chittorgarh", "udaipur", "mount-abu", "jodhpur", "jaisalmer", "bikaner", "pushkar"],
+  } as Record<number, string[]>,
+  activities: {
+    Palaces: "palace or fort visit",
+    Desert: "desert dune experience",
+    Wildlife: "wildlife safari outing",
+    Food: "local street-food and thali walk",
+    Photography: "dawn architectural photo walk",
+    Culture: "craft workshop or folk-arts evening",
+  } as Record<string, string>,
 };

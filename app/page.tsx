@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
+import { EssentialGuide } from "@/components/homepage/EssentialGuide";
 import { ExperienceShowcase } from "@/components/homepage/ExperienceShowcase";
 import { FeaturedTours } from "@/components/homepage/FeaturedTours";
+import { FestivalsCalendar } from "@/components/homepage/FestivalsCalendar";
 import { FinalCta } from "@/components/homepage/FinalCta";
+import { FoodCuisine } from "@/components/homepage/FoodCuisine";
+import { HeritageGems } from "@/components/homepage/HeritageGems";
+import { HeritageShowcase } from "@/components/homepage/HeritageShowcase";
 import { Hero } from "@/components/homepage/Hero";
+import { HomeFaq } from "@/components/homepage/HomeFaq";
 import { HomeMotion } from "@/components/homepage/HomeMotion";
 import { LookingFor } from "@/components/homepage/LookingFor";
+import { RajasthanMap } from "@/components/homepage/RajasthanMap";
 import { RoyalCities } from "@/components/homepage/RoyalCities";
 import { ScrollFx } from "@/components/homepage/ScrollFx";
 import { Services } from "@/components/homepage/Services";
 import { TravelStories } from "@/components/homepage/TravelStories";
 import { TrendingDestinations } from "@/components/homepage/TrendingDestinations";
+import { TripPlanner } from "@/components/homepage/TripPlanner";
 import { FloatingYoutubePlayer } from "@/components/layout/FloatingYoutubePlayer";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { homeDestinationsLd, pageMeta, travelAgencyLd, websiteLd } from "@/lib/seo";
@@ -27,9 +35,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The home page (v5, premium editorial): arrive (hero) → choose a feeling (discovery) → the royal
- * cities (grid + locator map, then the interactive royal train) → curated packages → experiences →
- * why us → stories → enquire → footer. Section numbers count only what is on the page.
+ * The home page: follows the reference sequence while preserving LookingFor, the interactive 2D
+ * railway, Services, TravelStories, and the FinalCta + InlineEnquiry conversion band.
  */
 export default function Home() {
   let k = 0;
@@ -46,10 +53,18 @@ export default function Home() {
       <LookingFor n={n()} />
       <RoyalCities n={n()} />
       <TrendingDestinations n={n()} />
-      <FeaturedTours n={n()} />
       <ExperienceShowcase n={n()} />
+      <HeritageShowcase n={n()} />
+      <FoodCuisine n={n()} />
+      <FestivalsCalendar n={n()} />
+      <TripPlanner n={n()} />
+      <RajasthanMap n={n()} />
+      <EssentialGuide n={n()} />
+      <HeritageGems n={n()} />
+      <FeaturedTours n={n()} />
       <Services n={n()} />
       <TravelStories n={n()} />
+      <HomeFaq n={n()} />
       <FinalCta n={n()} />
     </>
   );

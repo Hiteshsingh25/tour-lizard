@@ -4,11 +4,11 @@ import { business } from "@/content/business";
 import { hasWhatsApp, mailHref, telHref, whatsappHref } from "@/lib/contact";
 import { showPlaceholders } from "@/lib/content-flags";
 
-export function FaqList({ items, dark = false }: { items: { q: string; a: string | null }[]; dark?: boolean }) {
+export function FaqList({ items, dark = false, rowFx = false }: { items: { q: string; a: string | null }[]; dark?: boolean; rowFx?: boolean }) {
   return (
     <div className={`border-t ${dark ? "border-brass/50" : "border-brass/50"}`}>
       {items.map((f) => (
-        <details key={f.q} className="acc border-b border-brass/50">
+        <details key={f.q} className="acc border-b border-brass/50" {...(rowFx ? { "data-fx": "row" } : {})}>
           <summary className="flex min-h-14 items-center justify-between gap-6 py-5 font-display text-[1.375rem] leading-snug">
             {f.q}
             <svg className="acc-icon shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">

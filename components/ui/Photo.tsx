@@ -20,20 +20,25 @@ type Props = {
   compact?: boolean;
   /** Decorative duplicate (e.g. the second copy of an image): empty alt. */
   decorative?: boolean;
+  /** Render wrapper as span when placed inside interactive phrasing elements like <button>. */
+  as?: "div" | "span";
 };
 
 /**
  * Self-hosted photo through next/image. Missing photos retain their layout space without displaying
  * placeholder copy or artwork.
  */
-export function Photo({ k, sizes, fill, ratio, priority, className = "", imgClassName = "", style, decorative }: Props) {
+export function Photo({ k, sizes, fill, ratio, priority, className = "", imgClassName = "", style, decorative, as = "div" }: Props) {
   const a = assets[k];
   const source = imageSources[k] ?? (a.width && a.height ? a.src : undefined);
-  const box: CSSProperties = fill ? { position: "absolute", inset: 0 } : { position: "relative", aspectRatio: ratioCss[ratio ?? a.ratio] };
+  const box: CSSProperties = fill
+    ? { position: "absolute", inset: 0, display: as === "span" ? "block" : undefined }
+    : { position: "relative", aspectRatio: ratioCss[ratio ?? a.ratio], display: as === "span" ? "block" : undefined };
+  const Tag = as;
 
   if (source) {
     return (
-      <div className={`overflow-hidden bg-dune ${className}`} style={{ ...box, ...style }}>
+      <Tag className={`overflow-hidden bg-dune ${className}`} style={{ ...box, ...style }}>
         <Image
           src={source}
           alt={decorative ? "" : a.alt}
@@ -44,11 +49,11 @@ export function Photo({ k, sizes, fill, ratio, priority, className = "", imgClas
           className={`object-cover ${imgClassName}`}
           style={{ objectPosition: imagePositions[k] }}
         />
-      </div>
+      </Tag>
     );
   }
 
-  return <div className={`overflow-hidden bg-dune ${className}`} style={{ ...box, ...style }} aria-hidden="true" />;
+  return <Tag className={`overflow-hidden bg-dune ${className}`} style={{ ...box, ...style }} aria-hidden="true" />;
 }
 
 /** True when a real photo is supplied for the key (otherwise <Photo> draws a placeholder). */

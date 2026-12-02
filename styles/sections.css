@@ -166,9 +166,9 @@ html[data-motion="reduced"] .kenburns {
 .hero-cue {
   position: absolute;
   left: 50%;
-  bottom: var(--spacing-s5);
+  bottom: var(--spacing-s4);
   translate: -50% 0;
-  display: none;
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-s2);
@@ -199,19 +199,24 @@ html[data-motion="reduced"] .kenburns {
   }
 }
 
-.floating-video,
-.floating-video-reopen {
+.floating-video {
   position: fixed;
   z-index: 45;
   left: max(16px, env(safe-area-inset-left));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  width: min(360px, calc(100vw - 32px));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  width: min(300px, calc(100vw - 32px));
   overflow: hidden;
   border: 1px solid rgb(247 241 230 / 0.28);
   background: rgb(30 26 22 / 0.94);
   color: var(--color-ivory);
   box-shadow: 0 14px 40px rgb(30 26 22 / 0.32);
   backdrop-filter: blur(14px);
+}
+@media (min-width: 768px) {
+  .floating-video {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: min(360px, calc(100vw - 32px));
+  }
 }
 .floating-video.is-dragging {
   cursor: grabbing;

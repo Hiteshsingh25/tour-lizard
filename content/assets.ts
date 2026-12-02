@@ -165,6 +165,16 @@ export const assets = {
   sightLalgarh: s("bikaner-lalgarh-palace.jpg", "Lalgarh Palace's red sandstone façade", "Late afternoon", "Lalgarh Palace, Bikaner"),
   sightCamelFarm: s("bikaner-camel-research-farm.jpg", "Camels and calves at the national camel centre", "Morning", "Camels at the national research centre near Bikaner"),
 
+  /* Home: Food & Cuisine (8 regional dishes) */
+  foodDalBaati: a("food-dal-baati-churma.jpg", "3:2", "Home · Food & cuisine", "Dal Baati Churma thali with melted ghee and brass bowls", "Daylight", "Warm, editorial, sandstone & brass", "Dal Baati Churma served in hammered brass bowls on sandstone"),
+  foodLaalMaas: a("food-laal-maas.jpg", "3:2", "Home · Food & cuisine", "Slow-cooked Rajasthani Laal Maas mutton curry in copper handi", "Daylight", "Rich crimson, rustic linen", "Slow-cooked Rajasthani Laal Maas with Mathania chillies and tandoori rotis"),
+  foodGatte: a("food-gatte-ki-sabzi.jpg", "3:2", "Home · Food & cuisine", "Gatte ki Sabzi gram-flour dumplings in spiced yogurt gravy", "Daylight", "Golden saffron, ceramic & brass", "Rajasthani Gatte ki Sabzi in spiced yogurt gravy"),
+  foodKerSangri: a("food-ker-sangri.jpg", "3:2", "Home · Food & cuisine", "Ker Sangri desert berries and beans beside bajra roti", "Daylight", "Earthy Thar pantry, brass dish", "Dry-spiced Marwari Ker Sangri served beside bajra roti"),
+  foodGhewar: a("food-ghewar.jpg", "3:2", "Home · Food & cuisine", "Jaipur Malai Ghewar topped with rabri, pistachios and saffron", "Morning light", "Festive, delicate honeycomb", "Jaipur Malai Ghewar topped with creamy rabri and pistachios on a brass plate"),
+  foodPyaazKachori: a("food-pyaaz-kachori.jpg", "3:2", "Home · Food & cuisine", "Jodhpur Pyaaz Kachori pastries with tamarind and mint chutneys", "Morning light", "Crisp, golden street breakfast", "Flaky Jodhpur Pyaaz Kachori served with tamarind and mint chutneys"),
+  foodMirchiVada: a("food-mirchi-vada.jpg", "3:2", "Home · Food & cuisine", "Jodhpur Mirchi Vada stuffed chilli fritters with green chutney", "Daylight", "Crisp golden batter, stone plate", "Crispy Jodhpur Mirchi Vada halved to show spiced potato filling"),
+  foodMawaKachori: a("food-mawa-kachori.jpg", "3:2", "Home · Food & cuisine", "Jodhpur Mawa Kachori syrup-glazed sweet kachoris with saffron", "Daylight", "Rich festive sweet, brass platter", "Golden syrup-glazed Mawa Kachori garnished with saffron and pistachios"),
+
   /* 404 */
   notFound: a("404-dune-horizon.jpg", "21:9", "404 page", "A lone set of footprints over a dune", "Late afternoon", "Minimal, wry", "Footprints leading over a dune"),
 } satisfies Record<string, Asset>;
