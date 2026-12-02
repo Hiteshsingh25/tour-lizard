@@ -63,7 +63,7 @@ function ShowcaseCard({ item, active, onSelect }: { item: ShowcaseItem; active: 
     <>
       {item.image ? (
         <span className="showcase-photo">
-          <Photo k={item.image} fill sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" imgClassName="showcase-img" />
+          <Photo k={item.image} fill sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" imgClassName="showcase-img" as="span" />
           <span className="showcase-shade" aria-hidden="true" />
         </span>
       ) : (
@@ -73,7 +73,7 @@ function ShowcaseCard({ item, active, onSelect }: { item: ShowcaseItem; active: 
         </span>
       )}
       <span className="showcase-copy">
-        <h3 className="showcase-title">{item.title}</h3>
+        <span className="showcase-title block font-medium">{item.title}</span>
         <span className="showcase-text">
           <span>{item.text}</span>
         </span>

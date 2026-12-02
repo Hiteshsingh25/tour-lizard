@@ -111,7 +111,7 @@ export function RoyalCities({ n }: { n: string }) {
                 onClick={() => setSelectedId(c.place.id)}
               >
                 <span className="royal-photo">
-                  <Photo k={c.place.image} fill sizes="(min-width: 1024px) 24vw, 78vw" imgClassName="royal-img" />
+                  <Photo k={c.place.image} fill sizes="(min-width: 1024px) 24vw, 78vw" imgClassName="royal-img" as="span" />
                   <span className="royal-shade" aria-hidden="true" />
                 </span>
                 <span className="royal-copy">
