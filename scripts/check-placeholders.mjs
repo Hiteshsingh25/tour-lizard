@@ -1,11 +1,11 @@
 // Fails the production build if rendered pages still contain owner placeholders (§4).
-// Runs after `next build` (see package.json). Bypass with ALLOW_PLACEHOLDERS=true.
+// Runs after `next build` (see package.json). Bypass with ALLOW_PLACEHOLDERS=true or --allow-placeholders.
 import fs from "node:fs";
 import path from "node:path";
 
 const dist = process.env.NEXT_DIST_DIR || ".next";
 const root = path.join(dist, "server", "app");
-const allow = process.env.ALLOW_PLACEHOLDERS === "true";
+const allow = process.env.ALLOW_PLACEHOLDERS === "true" || process.argv.includes("--allow-placeholders");
 
 const PATTERNS = [
   { re: /\{\{[^}<]{1,80}\}\}/g, label: "{{placeholder}}" },
