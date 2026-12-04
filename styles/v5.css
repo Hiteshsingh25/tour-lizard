@@ -8,7 +8,7 @@
 :root {
   --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c18b52' stroke-width='0.9'%3E%3Cpath d='M28 6 L34 22 L50 28 L34 34 L28 50 L22 34 L6 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Cpath d='M0 0 L9 9 M56 0 L47 9 M0 56 L9 47 M56 56 L47 47'/%3E%3C/g%3E%3C/svg%3E");
   --shade-forest: 16 28 29;
-  --card-radius: 3px;
+  --card-radius: 14px;
 }
 
 /* ── Ornament strokes: traced in once their section is revealed ───────────────────────── */
@@ -50,6 +50,7 @@ html[data-motion="reduced"] .orn-draw {
   z-index: 10;
   min-width: 300px;
   padding: 10px;
+  border-radius: var(--card-radius);
   color: var(--color-ink);
   background: var(--color-ivory);
   border: 1px solid var(--line-light);
@@ -81,8 +82,8 @@ html[data-motion="reduced"] .orn-draw {
   flex-direction: column;
   gap: 1px;
   padding: 9px 12px;
-  border-radius: 2px;
-  transition: background-color var(--dur-ui) var(--ease-out);
+  border-radius: 8px;
+  transition: background-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
 }
 .nav-dd-link:hover,
 .nav-dd-link:focus-visible {
@@ -641,7 +642,8 @@ html[data-motion="reduced"] :is(.discover-img, .royal-img, .pkg-img, .showcase-i
   gap: 6px;
 }
 .pkg-tag {
-  padding: 5px 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1301,22 +1303,7 @@ html[data-motion="reduced"] :is(.discover-img, .royal-img, .pkg-img, .showcase-i
   }
 }
 
-/* ── GSAP section stacking (components/homepage/ScrollFx.tsx, ≥ 1024px) ────────────── */
-.fx-stack-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  background: #0d1718;
-  opacity: 0;
-  pointer-events: none;
-}
-.fx-stack-next {
-  box-shadow: 0 -40px 80px -30px rgb(10 18 18 / 0.45);
-}
-/* the stage behind a receding section is dark, so the scaled-down edge reads as depth, not a gap */
-main:has(.fx-stack-shade) {
-  background: #0d1718;
-}
+/* Smooth scroll is handled by Lenis on desktop and html:not(.lenis) in globals.css. */
 
 /* ── 2D vector train (components/homepage/train/*) ──────────────────────────────────── */
 /* One --rail line: the track's top edge and the train's wheel bottoms both sit on it, at every size. */
@@ -1570,10 +1557,17 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
   color: var(--color-ink);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
 }
 .ref-chip:hover {
   border-color: var(--color-terracotta);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -12px rgb(24 42 43 / 0.35);
 }
 .ref-chip[aria-pressed="true"] {
   border-color: var(--color-forest);
@@ -1664,8 +1658,11 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
   gap: var(--spacing-s4);
   margin-top: var(--spacing-s6);
   padding: var(--spacing-s5) var(--spacing-s6);
+  border: 1px solid var(--line-dark);
   border-left: 4px solid var(--color-sand);
+  border-radius: var(--card-radius);
   background: rgb(255 255 255 / 0.06);
+  transition: transform 420ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 420ms var(--ease-out);
 }
 @media (min-width: 768px) {
   .ref-exp-detail {
@@ -1713,8 +1710,15 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
 }
 .ref-her-panel {
   display: grid;
+  overflow: hidden;
   border: 1px solid var(--line-dark);
+  border-radius: var(--card-radius);
   background: rgb(255 255 255 / 0.04);
+  transition: transform 480ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 480ms var(--ease-out);
+}
+.ref-her-panel:is(:hover, :focus-within) {
+  transform: translateY(-4px);
+  border-color: rgb(226 184 135 / 0.45);
 }
 @media (min-width: 1024px) {
   .ref-her-panel {
@@ -1743,14 +1747,22 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
   gap: var(--spacing-s6) var(--spacing-s7);
 }
 .ref-food-card {
-  padding-top: var(--spacing-s4);
-  border-top: 2px solid var(--color-terracotta);
+  padding: var(--spacing-s5);
+  border: 1px solid var(--line-light);
+  border-top: 3px solid var(--color-terracotta);
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--color-ivory) 74%, #fff);
   transition: transform 500ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+.ref-food-card:is(:hover, :focus-within) {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--color-terracotta) 60%, transparent);
+  box-shadow: 0 28px 50px -30px rgb(24 42 43 / 0.35);
 }
 .ref-food-card--media {
   display: flex;
   flex-direction: column;
-  padding-top: 0;
+  padding: 0;
   border: 1px solid var(--line-light);
   border-top: 3px solid var(--color-terracotta);
   border-radius: var(--card-radius);
@@ -1826,10 +1838,17 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--line-light);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-btn, 10px);
   background: var(--color-ivory);
   color: var(--color-ink);
   font: inherit;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.ref-planner-field select:focus,
+.ref-planner-field input:focus {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgb(135 63 50 / 0.12);
+  outline: none;
 }
 .ref-planner-day {
   display: grid;
@@ -1852,6 +1871,7 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
 .ref-map-canvas {
   padding: var(--spacing-s5);
   border: 1px solid var(--line-dark);
+  border-radius: var(--card-radius);
   background: rgb(255 255 255 / 0.03);
 }
 .ref-map-pin {
@@ -1873,7 +1893,13 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
 .ref-map-info {
   padding: var(--spacing-s6);
   border: 1px solid var(--line-dark);
+  border-radius: var(--card-radius);
   background: rgb(255 255 255 / 0.05);
+  transition: transform 480ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 480ms var(--ease-out);
+}
+.ref-map-info:is(:hover, :focus-within) {
+  transform: translateY(-4px);
+  border-color: rgb(226 184 135 / 0.45);
 }
 
 /* Essential Guide 2-col accordion */
@@ -1898,10 +1924,50 @@ html[data-motion="reduced"] :is(.t2d-board, .t2d-panel-in) {
   .ref-her-img,
   .ref-food-card,
   .ref-cal-card,
-  .ref-detail-panel {
+  .ref-detail-panel,
+  .ref-her-panel,
+  .ref-map-info,
+  .ref-exp-detail,
+  .ref-chip,
+  .btn {
     transition: none;
   }
 }
-html[data-motion="reduced"] :is(.ref-food-img, .ref-her-img, .ref-food-card, .ref-cal-card, .ref-detail-panel) {
+html[data-motion="reduced"] :is(.ref-food-img, .ref-her-img, .ref-food-card, .ref-cal-card, .ref-detail-panel, .ref-her-panel, .ref-map-info, .ref-exp-detail, .ref-chip, .btn) {
   transition: none;
+}
+
+/* ── Smooth tactile surface & paper grain textures ────────────────────────────────── */
+.sec.bg-ivory {
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse 85% 60% at 15% 0%, rgb(255 253 248 / 0.65), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 90% 100%, rgb(217 195 160 / 0.14), transparent 70%);
+}
+.sec.bg-sandstone {
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse 90% 70% at 85% 15%, rgb(217 195 160 / 0.24), transparent 70%),
+    radial-gradient(ellipse 65% 55% at 10% 90%, rgb(255 250 240 / 0.28), transparent 65%);
+}
+.sec.bg-forest:not(.hero-v5) {
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse 80% 55% at 80% 0%, rgb(193 139 82 / 0.1), transparent 65%),
+    linear-gradient(180deg, var(--color-forest) 0%, #132223 100%);
+}
+.ref-detail-panel,
+.ref-planner-form,
+.ref-cal-card,
+.ref-food-card--media,
+.pkg-card:not(.pkg-custom) {
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 18px 40px -28px rgb(24 42 43 / 0.28);
+}
+.ref-her-panel,
+.ref-map-info,
+.ref-map-canvas,
+.ref-exp-detail {
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 rgb(245 239 229 / 0.08), 0 24px 54px -32px rgb(0 0 0 / 0.45);
 }

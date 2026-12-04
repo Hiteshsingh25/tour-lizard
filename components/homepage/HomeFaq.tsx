@@ -7,7 +7,7 @@ import { faqs } from "@/content/home";
  */
 export function HomeFaq({ n }: { n: string }) {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="sec relative isolate bg-ivory">
+    <section id="faq" aria-labelledby="faq-title" className="sec relative isolate bg-sandstone">
       <div className="wrap">
         <SectionHeading
           n={n}

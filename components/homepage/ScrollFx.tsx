@@ -5,40 +5,17 @@ import { loadGsap } from "@/lib/story/engine";
 import { useStory } from "@/lib/story/store";
 
 /**
- * Sections that hand over to the next one as a stacked "page turn" (desktop ≥ 1024px).
- * The 2D train (#trending) pins itself, and #enquire sits directly before the footer.
- */
-const STACKED = [
-  "section.hero-v5",
-  "#discover",
-  "#destinations",
-  "#experiences",
-  "#heritage",
-  "#food",
-  "#festivals",
-  "#planner",
-  "#mapsec",
-  "#guide",
-  "#gems",
-  "#packages",
-  "#why-us",
-  "#stories",
-  "#faq",
-];
-
-/**
- * The home page's GSAP scroll layer (one gsap.context over <main>, reverted on unmount):
+ * The home page's smooth GSAP scroll layer (one gsap.context over <main>, reverted on unmount).
+ * Uses natural vertical flow (no section stack-pinning) paired with smooth scrubbed parallax and
+ * fluid card/row entrances:
  *
- * 1. Section by section (≥ 1024px): each section holds its last screen while the next slides up over
- *    it, receding slightly (scale 0.94) and dimming, so the page reads one chapter at a time.
- *    pinSpacing is off, so no scroll length or anchor positions change.
- * 2. Cards ([data-fx="card"]): rise in with a 3D tilt + gentle scale in staggered batches as they
- *    enter; their ornament strokes trace in with them.
- * 3. Rows ([data-fx="row"]): staggered entrance for list rows, heritage tabs, and accordions.
- * 4. Photographs inside card frames drift smoothly as you scroll (≥ 1024px).
+ * 1. Cards ([data-fx="card"]): smooth staggered rise + gentle scale as they enter the viewport.
+ * 2. Rows ([data-fx="row"]): staggered reveal for heritage tabs, guide accordions, and FAQs.
+ * 3. Smooth scrubbed parallax (≥ 1024px): hero copy/window drift and photo parallax inside cards
+ *    with `scrub: 0.6` for a fluid, damped feel alongside Lenis.
  *
- * Nothing runs in reduced mode (OS setting or the site's motion toggle); without JS every card is
- * simply visible, because the hidden start state is only applied here.
+ * Nothing runs in reduced mode (OS setting or the site's motion toggle); without JS every element
+ * renders immediately in its final state.
  */
 export function ScrollFx() {
   const mode = useStory((s) => s.mode);
@@ -59,63 +36,72 @@ export function ScrollFx() {
       ctx = gsap.context(() => {
         const mm = gsap.matchMedia();
 
-        /* 2 · Cards */
+        /* 1 · Smooth staggered card entrances */
         const cards = gsap.utils.toArray<HTMLElement>('[data-fx="card"]');
-        gsap.set(cards, { autoAlpha: 0, y: 56, scale: 0.96, rotateX: -7, transformPerspective: 1000, transformOrigin: "50% 100%" });
+        gsap.set(cards, { autoAlpha: 0, y: 40, scale: 0.97 });
         cards.forEach((card) => {
           const strokes = card.querySelectorAll<SVGElement>(".orn-draw");
           if (strokes.length) gsap.set(strokes, { strokeDashoffset: 1 });
         });
         cards.forEach((card) => {
           const siblings = card.parentElement ? Array.from(card.parentElement.children) : [card];
-          const delay = (siblings.indexOf(card) % 4) * 0.08;
+          const delay = (siblings.indexOf(card) % 4) * 0.07;
           ScrollTrigger.create({
             trigger: card,
             start: "top 92%",
             once: true,
-            refreshPriority: -2,
             onEnter: () => {
               gsap.to(card, {
                 autoAlpha: 1,
                 y: 0,
                 scale: 1,
-                rotateX: 0,
-                duration: 1.05,
+                duration: 0.95,
                 delay,
-                ease: "expo.out",
+                ease: "power3.out",
                 overwrite: true,
-                clearProps: "transform,transformPerspective",
+                clearProps: "transform",
               });
               const strokes = card.querySelectorAll(".orn-draw");
-              if (strokes.length) gsap.to(strokes, { strokeDashoffset: 0, duration: 1.8, ease: "power2.out", delay: delay + 0.25 });
+              if (strokes.length) gsap.to(strokes, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out", delay: delay + 0.18 });
             },
           });
         });
 
-        /* 3 · Rows (accordions, list items, tabs) */
+        /* 2 · Staggered rows (accordions, heritage tabs) */
         const rows = gsap.utils.toArray<HTMLElement>('[data-fx="row"]');
-        gsap.set(rows, { autoAlpha: 0, y: 28 });
+        gsap.set(rows, { autoAlpha: 0, y: 22 });
         rows.forEach((row) => {
           const siblings = row.parentElement ? Array.from(row.parentElement.children) : [row];
-          const delay = (siblings.indexOf(row) % 6) * 0.05;
+          const delay = (siblings.indexOf(row) % 6) * 0.045;
           ScrollTrigger.create({
             trigger: row,
             start: "top 94%",
             once: true,
-            refreshPriority: -2,
             onEnter: () => {
-              gsap.to(row, { autoAlpha: 1, y: 0, duration: 0.75, delay, ease: "power3.out", overwrite: true, clearProps: "transform" });
+              gsap.to(row, { autoAlpha: 1, y: 0, duration: 0.7, delay, ease: "power3.out", overwrite: true, clearProps: "transform" });
             },
           });
         });
 
+        /* 3 · Rise blocks */
         const rise = gsap.utils.toArray<HTMLElement>('[data-fx="rise"]');
         rise.forEach((el) =>
-          gsap.from(el, { autoAlpha: 0, y: 80, scale: 0.96, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true, refreshPriority: -2 } }),
+          gsap.from(el, { autoAlpha: 0, y: 48, scale: 0.98, duration: 1.05, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
         );
 
+        /* 4 · Smooth damped scroll parallax (≥ 1024px, no pinning) */
         mm.add("(min-width: 1024px)", () => {
-          /* 4 · Photo drift inside the big & editorial cards */
+          const hero = main.querySelector<HTMLElement>("section.hero-v5");
+          const heroCopy = hero?.querySelector<HTMLElement>(".hero-copy");
+          if (hero && heroCopy) {
+            gsap.to(heroCopy, {
+              y: -56,
+              opacity: 0.72,
+              ease: "none",
+              scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+            });
+          }
+
           gsap.utils
             .toArray<HTMLElement>(".royal-card, .showcase-card:not(.is-panel), .story-feature, .pkg-photo, .discover-photo, .ref-food-photo, .ref-her-photo")
             .forEach((frame) => {
@@ -123,48 +109,20 @@ export function ScrollFx() {
               if (!img) return;
               gsap.fromTo(
                 img,
-                { yPercent: -6, scale: 1.14 },
-                { yPercent: 6, scale: 1.14, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true, refreshPriority: -3 } },
+                { yPercent: -5, scale: 1.12 },
+                { yPercent: 5, scale: 1.12, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: 0.6 } },
               );
             });
 
-          /* 1 · Section by section stacked page-turn */
-          const sections = STACKED.map((s) => main.querySelector<HTMLElement>(s)).filter((s): s is HTMLElement => !!s);
-          const all = Array.from(main.querySelectorAll<HTMLElement>("section")).filter((s) => !s.parentElement?.closest("section"));
-          all.forEach((s, i) => {
-            s.style.position = "relative";
-            s.style.zIndex = String(i + 1);
+          gsap.utils.toArray<HTMLElement>(".showcase-jaali, .hero-jaali").forEach((veil) => {
+            const sec = veil.closest("section");
+            if (!sec) return;
+            gsap.fromTo(
+              veil,
+              { yPercent: -4 },
+              { yPercent: 4, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.7 } },
+            );
           });
-          sections.forEach((section) => {
-            const next = all[all.indexOf(section) + 1];
-            if (!next) return;
-            next.classList.add("fx-stack-next");
-            const shade = document.createElement("div");
-            shade.className = "fx-stack-shade";
-            shade.setAttribute("aria-hidden", "true");
-            section.appendChild(shade);
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: section,
-                start: () => (section.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"),
-                end: () => `+=${window.innerHeight}`,
-                pin: true,
-                pinSpacing: false,
-                scrub: true,
-                refreshPriority: -1,
-                invalidateOnRefresh: true,
-              },
-            });
-            tl.to(section, { scale: 0.94, transformOrigin: "50% 100%", ease: "none" }, 0).to(shade, { opacity: 0.55, ease: "none" }, 0);
-          });
-          return () => {
-            all.forEach((s) => {
-              s.style.position = "";
-              s.style.zIndex = "";
-            });
-            main.querySelectorAll(".fx-stack-shade").forEach((n) => n.remove());
-            main.querySelectorAll(".fx-stack-next").forEach((n) => n.classList.remove("fx-stack-next"));
-          };
         });
       }, main);
 

@@ -75,7 +75,7 @@ export function RoyalCities({ n }: { n: string }) {
   }, [category, query, selectedId]);
 
   return (
-    <section id="destinations" aria-labelledby="royal-title" className="sec royal-v5 relative isolate bg-sandstone">
+    <section id="destinations" aria-labelledby="royal-title" className="sec royal-v5 relative isolate bg-ivory">
       <div className="wrap">
         <SectionHeading n={n} label={royalCities.label} id="royal-title" title={royalCities.title} note={royalCities.note} titleClass="max-w-[16ch]" />
 

@@ -124,7 +124,7 @@ function PageHeader() {
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search a place"
                 aria-label="Search destinations"
-                className={`h-10 w-36 rounded-[2px] border px-3 text-[0.8125rem] outline-none transition-colors ${
+                className={`h-10 w-36 rounded-[10px] border px-3 text-[0.8125rem] outline-none transition-colors ${
                   light
                     ? "border-ivory/45 bg-ink/20 text-ivory placeholder:text-ivory/75 focus:border-ivory"
                     : "border-dune bg-ivory text-ink placeholder:text-ink-muted focus:border-terracotta"

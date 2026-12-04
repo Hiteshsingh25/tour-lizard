@@ -37,7 +37,8 @@
   --font-deva: var(--font-tiro), "Noto Serif Devanagari", serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --radius-xs: 2px;
+  --radius-xs: 10px;
+  --radius-btn: 10px;
 
   --breakpoint-xs: 30rem;
   --breakpoint-wide: 85rem; /* 1360px: the footer's four link columns */
@@ -203,7 +204,7 @@
     gap: 0.75rem;
     min-height: 52px;
     padding: 0 1.75rem;
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-btn, 10px);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -211,11 +212,25 @@
     line-height: 1.25;
     padding-block: 0.5rem;
     text-align: center;
-    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    transition:
+      transform 280ms var(--ease-out),
+      box-shadow 280ms var(--ease-out),
+      background-color 240ms var(--ease-out),
+      color 240ms var(--ease-out),
+      border-color 240ms var(--ease-out);
     cursor: pointer;
   }
+  .btn:hover:not(:disabled),
+  .btn:focus-visible:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -14px rgb(24 42 43 / 0.45);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+    box-shadow: none;
+  }
   .btn .arrow {
-    transition: transform 200ms var(--ease-out);
+    transition: transform 240ms var(--ease-out);
   }
   .btn:hover .arrow,
   .btn:focus-visible .arrow {

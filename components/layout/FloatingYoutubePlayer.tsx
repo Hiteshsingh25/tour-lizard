@@ -226,7 +226,7 @@ export function FloatingYoutubePlayer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="floating-video-reopen fixed bottom-[calc(max(16px,env(safe-area-inset-bottom))+60px)] left-4 z-30 flex min-h-10 items-center gap-2 rounded-[2px] border border-ivory/35 bg-forest/95 px-3.5 py-2 text-[0.75rem] font-semibold tracking-[0.1em] text-ivory uppercase shadow-soft backdrop-blur-md md:bottom-5 md:left-5 md:w-auto"
+        className="floating-video-reopen fixed bottom-[calc(max(16px,env(safe-area-inset-bottom))+60px)] left-4 z-30 flex min-h-10 items-center gap-2 rounded-[10px] border border-ivory/35 bg-forest/95 px-3.5 py-2 text-[0.75rem] font-semibold tracking-[0.1em] text-ivory uppercase shadow-soft backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 md:bottom-5 md:left-5 md:w-auto"
         aria-label="Open road film player"
       >
         <span aria-hidden="true">▶</span> Road film

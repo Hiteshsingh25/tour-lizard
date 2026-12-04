@@ -40,7 +40,7 @@ export default function EnquiryDrawer() {
               Tell us about your journey
             </h2>
           </div>
-          <button ref={closeBtn} type="button" onClick={close} className="grid size-12 shrink-0 place-items-center rounded-[2px] border border-dune hover:border-ink" aria-label="Close enquiry form">
+          <button ref={closeBtn} type="button" onClick={close} className="grid size-12 shrink-0 place-items-center rounded-[10px] border border-dune transition-colors hover:border-ink" aria-label="Close enquiry form">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.4" />
             </svg>

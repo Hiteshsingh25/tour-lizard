@@ -77,7 +77,7 @@ export function FloatingContact() {
             {page.tour ? "Enquire about this journey" : "Plan Your Trip"}
           </button>
           {hasWhatsApp() && (
-            <a href={whatsappHref(page)} target="_blank" rel="noopener" aria-label="WhatsApp us" className="grid size-12 place-items-center rounded-[2px] border border-ink/70">
+            <a href={whatsappHref(page)} target="_blank" rel="noopener" aria-label="WhatsApp us" className="grid size-12 place-items-center rounded-[10px] border border-ink/70 transition-colors hover:bg-ink hover:text-ivory">
               <WhatsAppIcon size={22} />
             </a>
           )}

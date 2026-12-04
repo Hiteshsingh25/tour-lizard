@@ -78,7 +78,7 @@ export function Hero() {
       </div>
 
       <Creeper className="hero-creeper text-sand/70" width={720} />
-      <a href="#discover" className="hero-cue" aria-label="Scroll to find your Rajasthan experience">
+      <a href="#destinations" className="hero-cue" aria-label="Scroll to explore Rajasthan destinations">
         <span className="t-label">Scroll</span>
         <span aria-hidden="true" className="hero-cue-line" />
       </a>
